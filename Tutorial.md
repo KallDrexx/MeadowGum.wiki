@@ -118,4 +118,26 @@ The `ButtonContainer` is just a standard container element that allows verticall
 
 ![tutorial-04](https://github.com/KallDrexx/MeadowGum/assets/139393/0e65e872-eac3-47dd-863b-feb897c20fb9)
 
+Now that we have a button, we need to update the label of the button and give the button's instance a suitable name. The `Name` property is important, as the element will contain that same name in the generated C# code.
 
+![tutorial-05](https://github.com/KallDrexx/MeadowGum/assets/139393/b7bfbb8e-7c5a-435f-8251-7c70b004b5b7)
+
+Finally, we need to update the main menu screen's UI logic to transition to this screen. In the `MeadowGum.ScratchPad.Common/Screens/MainMenuRuntime.cs` file we can add the following code inside `RunAsync()`:
+
+```csharp
+if (_buttons[_selectedIndex] == NameEntryButton)
+{
+    return new SplashScreenRuntime
+    {
+        TitleText = "Name Entry Demo",
+        DescriptionText = "Tutorial for creating a name entry screen",
+        NextScreen = () => new NameEntryRuntime(),
+    };
+}
+```
+
+This code checks if the currently selected button is the `NameEntryButton` we created, and if so it returns an instance of the splash screen with information about the screen we will transition to.  The splash screen takes a function that will create our `NameEntryRuntime` and automatically execute it.  
+
+We can verify this works by running the `MeadowGum.ScratchPad.Monogame` project.
+
+![tutorial-06](https://github.com/KallDrexx/MeadowGum/assets/139393/2ab05780-41d8-41dd-98ce-b5c9a6b68ea9)
