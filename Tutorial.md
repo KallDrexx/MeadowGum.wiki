@@ -2,8 +2,10 @@ This guide will walk you through the process of getting Gum up and running and a
 
 At the end of this series you should have an understanding of
 * Installing and running the Gum tool
-* The various concepts of Gum and how to use them in the Meadow context
+* The basic concepts of Gum and how to use them in the Meadow context
 * How to create a functional screen that can be used on a Project Lab v3.
+
+This tutorial is meant to give a quick understanding of the gum tool, and more complete information is available in [the official Gum docs](https://docs.flatredball.com/gum/).
 
 **Note:** The gum tool only supports windows at this time.
 
@@ -29,9 +31,22 @@ Once installed the Gum tool can either be run from source, or have prebuilt bina
 
 # Exploring the Gum Project
 
-Open the Gum tool and go to `File -> Load Project`.  Select the `MeadowGum/MeadowGum.ScratchPad.Common/Gumlayouts/layouts.gumx`. This file contains all the defined resources and setting for our demo project.  In the tree view you will see all the currently defined screens, custom components, and standard components.  
+Open the Gum tool and go to `File -> Load Project`.  Select the `MeadowGum/MeadowGum.ScratchPad.Common/Gumlayouts/layouts.gumx`. This file contains all the defined resources and setting for our demo project.  In the tree view you will see all elements of the current project.
 
 ![image](https://github.com/KallDrexx/MeadowGum/assets/139393/e3d5ae4f-4569-4909-a37f-fa87c0d67579)
+
+These element categories are:
+* Standard - A set of standard UI elements that are the basic building blocks of user interfaces.
+* Components - A predefined configuration of one or more standard elements. This provides a re-usable set of elements that can be replicated in one or more screens.
+* Screens - A screen is a holistic (and usually independent) user interface.
+
+**Note:** It's important to note that the only Gum standard elements that are usable in a Meadow context currently are:
+* Text
+* Sprite
+* Container
+* ColoredRectangle
+
+Other standard elements will have compile errors if added to a screen or component.
 
 
 
