@@ -32,7 +32,7 @@ You can verify everything works by running the `MeadowGum.ScratchPad.Monogame` p
 
 To run the gum tool, XNA 4.0 needs to be installed. It can be downloaded [directly from Microsoft's download page](https://www.microsoft.com/en-us/download/details.aspx?id=20914).
 
-Once installed the Gum tool can either be run from source, or have prebuilt binaries downloaded. If running from source it can be loaded in visual studio via the f `MeadowGum/Gum/Gum.sln` file. Prebuilt binaries [can be downloaded from the Gum docs site](https://files.flatredball.com/content/Tools/Gum/Gum.zip).  
+Once installed the Gum tool can be run from  prebuilt binaries downloaded which [can be downloaded from the Gum docs site](https://files.flatredball.com/content/Tools/Gum/Gum.zip).  
 
 # Exploring the Gum Project
 
@@ -140,5 +140,51 @@ This code checks if the currently selected button is the `NameEntryButton` we cr
 
 We can verify this works by running the `MeadowGum.ScratchPad.Monogame` project.
 
-
 ![tutorial-06](https://github.com/KallDrexx/MeadowGum/assets/139393/20591499-2819-480e-a8c2-3c7b4603c689)
+
+# Creating keyboard keys
+
+We need 27 keys to make this screen work, one for each letter and one for backspace. When a key is selected it should be visually distinct from non-selected keys. This is a perfect use case for components, as we can create a single component that can be used for each individual instance of a key.  
+
+A component can be created by right clicking `Components`, selecting `New component`, and giving that component a name. Lets call our component `KeyCap`.
+
+![tutorial-07](https://github.com/KallDrexx/MeadowGum/assets/139393/44eab142-f2b1-451d-a112-750a4a723f0d)
+
+We want to add a few elements to our component and set their respective properties
+* A white `ColoredRectangle` named `Border` to represent the outer edge of our key
+  * Set `Name` to `Border`
+  * Set `X Units` to `Pixels from Center`
+  * Set `X Origin` to `Center`
+  * Set `Y Units` to `Pixels from Center`
+  * Set `Y Origin` to `Center`
+* A black `ColoredRectangle` named `Background` to represent the background of our key
+  * Set `Name` to `Background`
+  * Set `Red`, `Green`, and `Black` to `0`
+  * Set `X Units` to `Pixels from Center`
+  * Set `X Origin` to `Center`
+  * Set `Y Units` to `Pixels from Center`
+  * Set `Y Origin` to `Center`
+* A `TextElement` named `Label` which will hold the key's value
+  * Set `Name` to `Label`
+  * Set `X Units` to `Pixels from Center`
+  * Set `X Origin` to `Center`
+  * Set `Y Units` to `Pixels from Center`
+  * Set `Y Origin` to `Center`
+
+![tutorial-08](https://github.com/KallDrexx/MeadowGum/assets/139393/4b49d7fc-f2e3-4dfc-8146-f9dbdbafa22d)
+
+Of course, this requires more tweaking to get a look we want. One thing you may notice is that text isn't actually centered even though we told it to. This is because by default text elements have a default size of 100x50 pixels, and is *not* based on the size of the text contents. This is useful if you want a word wrapped text area (like on the splash screen), but is not useful for our purposes. 
+
+So we can fix that by changing `Width Units` and `Height Units` to `Relative To Container`. This says "the size of the element is the size of all it's children plus the specified width and height values". For text elements, its child is the text content itself.  Then we set `width` and `height` to `0` to make it exactly the size of the text.
+
+![tutorial-09](https://github.com/KallDrexx/MeadowGum/assets/139393/ab8ad357-64a5-4cd1-a986-ffe3b94d83a9)
+
+Now we have centered text!
+
+However, we now have a `Background` that's statically sized, and if we type too much text in the label then it will overflow. Instead we want the background to be a bit wider than the label, but be relative to its size. We can do that by dragging the label onto the background, so the label is a child of the background, and then use the same `Relative To Container` sizing. Setting `Width` to `10` and `Height` to `20` means the background will be 10 pixels wider and 20 pixels taller than the size of the label's text (and since everything is centered, it will be 5 pixels padding on each horizontal side, and 10 pixels padding on the vertical side).
+
+![tutorial-10](https://github.com/KallDrexx/MeadowGum/assets/139393/d9db889f-a3b0-411a-887f-e6b3a4dd12e0)
+
+
+
+
