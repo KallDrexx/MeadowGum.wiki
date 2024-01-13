@@ -23,6 +23,8 @@ The MeadowGum solution has the following notable projects:
 * `MeadowGum.ScratchPad.Monogame` - Monogame based executable project to run the demo project on a PC. Used for quick testing and iteration.
 * `MeadowGum.ScratchPad.ProjectLab3` - Project which deploys and executes the demo project onto a Meadow ProjectLab v3.
 
+You can verify everything works by running the `MeadowGum.ScratchPad.Monogame` project on your PC. This application uses the arrow keys for navigation and interactivity.
+
 ## Gum Tool
 
 To run the gum tool, XNA 4.0 needs to be installed. It can be downloaded [directly from Microsoft's download page](https://www.microsoft.com/en-us/download/details.aspx?id=20914).
@@ -37,16 +39,15 @@ Open the Gum tool and go to `File -> Load Project`.  Select the `MeadowGum/Meado
 
 These element categories are:
 * Standard - A set of standard UI elements that are the basic building blocks of user interfaces.
+ * **Only** `Text`, `Sprite`, `Container`, and `ColoredRectangle` standard elements are supported in a meadow context
 * Components - A predefined configuration of one or more standard elements. This provides a re-usable set of elements that can be replicated in one or more screens.
 * Screens - A screen is a holistic (and usually independent) user interface.
 
-**Note:** It's important to note that the only Gum standard elements that are usable in a Meadow context currently are:
-* Text
-* Sprite
-* Container
-* ColoredRectangle
+Clicking on any screen, component, or standard element will select that item. Upon selection, the UI will update to show a preview of that element, any defined states, and that element's properties.  For example: 
 
-Other standard elements will have compile errors if added to a screen or component.
+![image](https://github.com/KallDrexx/MeadowGum/assets/139393/62cfd69a-b814-4107-8412-d91b0e262a63)
+
+**Note:** Text sizing is not accurate in the preview pane from a Meadow perspective. This is because Gum relies on normal computer fonts for text and the Meadow uses custom-defined monospace fonts that are non-resizable. So while the Gum tool shows a mostly accurate representation of how the screen will look, it will not be exact when text elements are included.
 
 
 
