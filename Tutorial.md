@@ -140,4 +140,5 @@ This code checks if the currently selected button is the `NameEntryButton` we cr
 
 We can verify this works by running the `MeadowGum.ScratchPad.Monogame` project.
 
-![tutorial-06](https://github.com/KallDrexx/MeadowGum/assets/139393/2ab05780-41d8-41dd-98ce-b5c9a6b68ea9)
+
+![tutorial-06](https://github.com/KallDrexx/MeadowGum/assets/139393/20591499-2819-480e-a8c2-3c7b4603c689)
