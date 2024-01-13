@@ -1,4 +1,7 @@
-This guide will walk you through the process of getting Gum up and running and adding a new screen to an existing `MeadowGum` application.
+This guide will walk you through the process of getting Gum up and running and adding a new screen to an existing `MeadowGum` application. We will add a screen that creates a NES style name entry window, in the same style of: 
+
+![Ultima_Quest_of_the_Avatar_-_NES_-_Name_Entry](https://github.com/KallDrexx/MeadowGum/assets/139393/520d45aa-01b1-45c3-aec2-b57e7cff5025)
+
 
 At the end of this series you should have an understanding of
 * Installing and running the Gum tool
@@ -49,5 +52,18 @@ Clicking on any screen, component, or standard element will select that item. Up
 
 **Note:** Text sizing is not accurate in the preview pane from a Meadow perspective. This is because Gum relies on normal computer fonts for text and the Meadow uses custom-defined monospace fonts that are non-resizable. So while the Gum tool shows a mostly accurate representation of how the screen will look, it will not be exact when text elements are included.
 
+# Adding the keyboard screen
+
+We can add our new screen by right clicking `Screen` in the tree view and selecting `Add Screen`. In the popup give it the name `NameEntry` and click `Ok`. This automatically adds an empty screen and selects it
+
+![image](https://github.com/KallDrexx/MeadowGum/assets/139393/1022f1d8-e0e4-4db3-9f48-2105bbbff4a9)
+
+Next we can add the demo's standard background to the screen by dragging the background component from the tree view into the new screen.
+
+![tutorial-01](https://github.com/KallDrexx/MeadowGum/assets/139393/61b62f79-9e7b-4f63-ba68-da2c726b1f9e)
+
+Lets provide some text into our screen so users know which screen they are on, so do the same with the `ScreenLabel` component. This component is a text label that's automatically set up to be positioned in the top right corner, in the same way other screen labels appear.  We can then change the `Text` property of the `ScreenLabelInstance` that was created to be the text we want to display.
+
+![tutorial-02](https://github.com/KallDrexx/MeadowGum/assets/139393/05919cf3-36bb-406c-8cfa-2ec903b78c77)
 
 
