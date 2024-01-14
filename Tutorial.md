@@ -225,4 +225,112 @@ At this point you have 27 buttons for the whole alphabet, plus a `Del` key.  You
 
 ![image](https://github.com/KallDrexx/MeadowGum/assets/139393/1d731bac-db3d-4cb8-90a2-71d9df304eae)
 
+# Selecting Keys
 
+So all keys are now on the screen, but we can't pick any keys. First we need a way to visually determine which key is selected. This can be done via [states and categories](https://docs.flatredball.com/gum/gum-elements/states/categories). 
+
+Select the `Components/KeyCap` tree view item, look for the `States` tab in the middle of the UI, right click and select `Add Category`. We want to add a new category named `Selection`.  Next right click on the **Selection** state category, click `Add State`, and name it `Selected`.  Repeat the process for an `Unselected` state.
+
+![tutorial-20](https://github.com/KallDrexx/MeadowGum/assets/139393/a52c913b-7f9d-4e40-bd1b-6d6de6767513)
+
+Notice that the `Variables` tab in the bottom center now has a yellow bar that says `Editing state Selection/Unselected`. This means that any changes to the `Variables` you make will only affect the the component when it's in the current state category.  
+
+We can leave the `Unselected` state alone, but lets change the border to have a green background when it's selected. To do that, click the `Selection/Selected` state, click the `KeyCap/Border` tree view item, scroll down the variables and change Red and Blue to `0`.
+
+![tutorial-21](https://github.com/KallDrexx/MeadowGum/assets/139393/e91cbae1-e91b-4083-a215-0c59e3023c57)
+
+Now when you click between the `Selected` and `Unselected` state, you can see that the color changes as set.  
+
+Back in your IDE, open the `Components/KeyCapRuntime.Generated.cs` file.  Towards the top you'll see that Gum automatically generated a `Selection` enum with `Selected` and `Unselected` as it's variants. Likewise, it created a `SelectionState` property that changes variables based on what value was passed into that property.  
+
+So let's take advantage of that by opening the `KeyCapRuntime.cs` (non-generated) file and add the following methods:
+
+```csharp
+public void Select()
+{
+    SelectionState = Selection.Selected;
+}
+
+public void Deselect()
+{
+    SelectionState = Selection.Unselected;
+}
+```
+
+So now we can trigger these states on any of our `KeyCap` instances via the `Select()` and `Deselect()` method calls. 
+
+Now open up the `Screens/NameEntryRuntime.cs` file. We need two fields, a list of all key caps and the index of the currently selected key:
+
+```csharp
+private readonly List<KeyCapRuntime> _keys = new();
+private int _selectedIndex = 0;
+```
+
+Next we need to add all of our key caps into the list, and mark the first key as selected. This has to be done in the `CustomInitialize()` method so it's guaranteed to happen after all UI elements have been configured.
+
+```csharp
+partial void CustomInitialize()
+{
+    _keys.AddRange(KeyContainer.Children.OfType<KeyCapRuntime>());
+    _keys[0].Select();
+}
+```
+
+If you run the application you should see the `A` key glowing green!
+
+![image](https://github.com/KallDrexx/MeadowGum/assets/139393/2120d4bd-a7fd-47dc-babe-0ba1737c9a3b)
+
+First let's create a method in the `NameEntryRuntime` class to handle button presses.
+
+```csharp
+    private void HandleButtonEvent(InputManager.ButtonEvent buttonEvent)
+    {
+        _keys[_selectedIndex].Deselect();
+
+        if (buttonEvent.Name == ButtonNames.Left && buttonEvent.State == InputManager.ButtonState.Clicked)
+        {
+            _selectedIndex--;
+            if (_selectedIndex < 0)
+            {
+                _selectedIndex = _keys.Count - 1;
+            }
+        }
+        else if (buttonEvent.Name == ButtonNames.Right && buttonEvent.State == InputManager.ButtonState.Clicked)
+        {
+            _selectedIndex++;
+            if (_selectedIndex >= _keys.Count)
+            {
+                _selectedIndex = 0;
+            }
+        }
+        
+        _keys[_selectedIndex].Select();
+    }
+```
+
+Originally we created our `RunAsync()` method to render only once, and then just `await` forever. However, we need to change this check for button presses and then `Render()` after each key press.  So change the `RunAsync()` method can be:
+
+```csharp
+    public override async Task<MeadowGumScreen?> RunAsync(CancellationToken cancellationToken)
+    {
+        while (true)
+        {
+            Render();
+            var buttonEvent = await InputManager.Instance.WaitForNextButtonAsync(cancellationToken);
+            if (buttonEvent != null)
+            {
+                HandleButtonEvent(buttonEvent);
+            }
+        }
+    }
+```
+
+Now if you run the demo application you will be able to use the left and right keyboard keys to select different keys!
+
+![tutorial-22](https://github.com/KallDrexx/MeadowGum/assets/139393/78058389-b4f5-46ba-ac55-406da76900a8)
+
+# Deploy To The Meadow
+
+Now let's see this running on the Meadow.  Build the `MeadowGum.ScratchPad.ProjectLab3` build in release mode and deploy it out to your Project Lab.  
+
+After the deployment, you should be able to use the ProjectLab's buttons to open the screen you created and navigate through the buttons.  
