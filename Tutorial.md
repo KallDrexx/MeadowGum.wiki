@@ -181,11 +181,11 @@ So we can fix that by changing `Width Units` and `Height Units` to `Relative To 
 
 Now we have centered text!
 
-However, we now have a `Background` that's statically sized, and if we type too much text in the label then it will overflow. Instead we want the background to be a bit wider than the label, but be relative to its size. We can do that by dragging the label onto the background, so the label is a child of the background, and then use the same `Relative To Container` sizing. Setting `Width` to `10` and `Height` to `20` means the background will be 10 pixels wider and 20 pixels taller than the size of the label's text (and since everything is centered, it will be 5 pixels padding on each horizontal side, and 10 pixels padding on the vertical side).
+However, we now have a `Background` that's statically sized, and if we type too much text in the label then it will overflow. Instead we want the background to be a bit wider than the label, but be relative to its size. We can do that by dragging the label onto the background, so the label is a child of the background, and then use the same `Relative To Container` sizing. Setting `Width` to `4` and `Height` to `4` means the background will be 4 pixels wider and 4 pixels taller than the size of the label's text (and since everything is centered, it will be 2 pixels padding on each horizontal side, and 2 pixels padding on the vertical side).
 
 ![tutorial-10](https://github.com/KallDrexx/MeadowGum/assets/139393/d9db889f-a3b0-411a-887f-e6b3a4dd12e0)
 
-We can repeat the process for the border, making the border have a 5x5 padding on either side of the background.
+We can repeat the process for the border, making the border have a 2x2 padding on either side of the background.
 
 ![tutorial-11](https://github.com/KallDrexx/MeadowGum/assets/139393/546491be-6f41-49a0-ba5f-fe42e64e1c9a)
 
@@ -197,6 +197,32 @@ So now our KeyCap will automatically size itself based on what text is inside th
 
 ![tutorial-13](https://github.com/KallDrexx/MeadowGum/assets/139393/88e29d09-b066-4018-a50b-2b53542264a3)
 
+Now, if you go back to your C# IDE, you should see two new code files in the `MeadowGum.ScratchPad.Common` project, `Components/KeyCapRuntime.cs` and `Components/KeyCapRuntime.Generated.cs`.
 
+Open the `KeyCapRuntime.cs` file and change the inherited class from `BindableGraphicalUiElement` to `GraphicalUiElement` This is a bug in the Gum tool that will be addressed and won't be needed sometime in the future).  You'll now see that just like our screen, we've had a non-generated partial class implementation created for us that we are free to write custom logic into,  as well as a `.Generated.cs` file that has all the settings we set up in the `Gum Tool`.
+
+# Adding keys to the screen
+
+So now we have a re-usable key that we can add to our screen. Let's add it to our screen. We will need 27 of these keys. The easiest way to organize this is in a grid of keys. 
+
+So lets go back to our `NameEntry` screen and create a container to hold our keys. We do that by dragging the `Standard -> Container` element up into our screen in the tree view, name it `KeyContainer`, and position it to be aligned with the right and bottom of the screen. We will also want to give this container a width of `225` and height of `150` to give us enough room for the keys.
+
+![tutorial-16](https://github.com/KallDrexx/MeadowGum/assets/139393/49ebf563-fde6-47d7-81f7-4cad4442acb6)
+
+Containers can have different layouts for its children. The default layout is `Regular`, which means every item is positioned based on it's own x/y position relative to the container. However, we can tell this to space the container's children into a grid like layout. So select `Auto horizontal Grid` and we'll give it 6 columns and 5 rows.
+
+![tutorial-17](https://github.com/KallDrexx/MeadowGum/assets/139393/a773edba-167d-4fe8-8b5e-37f72aae0449)
+
+Now we need to add the keys to the container. To do that, drag the `Component -> KeyCap` tree view item up into the `KeyContainer`. Select the `KeyCap` tree view entry, hit `ctrl+c` to copy it, then press `ctrl+v` 26 times to quickly create 27 key caps.
+
+![tutorial-18](https://github.com/KallDrexx/MeadowGum/assets/139393/3a07df6f-552f-4055-baf5-86152546f611)
+
+Now for each key, we need to set the key to the letter it will correspond with (except the top right most button, we want to say `Del`). This is done by selecting each `KeyCap` instance itself and changing the `Label Text` exposed variable. Unfortunately, we'll need to do this one at a time.
+
+![tutorial-19](https://github.com/KallDrexx/MeadowGum/assets/139393/d702bc8e-f400-4446-83db-97aa76a86ad7)
+
+At this point you have 27 buttons for the whole alphabet, plus a `Del` key.  You may notice that the keys are touching each other in the Gum's rendering of the screen, but if you run the monogame project you'll see that's just an artifact of Gum thinking the text is bigger than it really is.
+
+![image](https://github.com/KallDrexx/MeadowGum/assets/139393/1d731bac-db3d-4cb8-90a2-71d9df304eae)
 
 
