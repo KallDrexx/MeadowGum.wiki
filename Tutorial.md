@@ -185,6 +185,18 @@ However, we now have a `Background` that's statically sized, and if we type too 
 
 ![tutorial-10](https://github.com/KallDrexx/MeadowGum/assets/139393/d9db889f-a3b0-411a-887f-e6b3a4dd12e0)
 
+We can repeat the process for the border, making the border have a 5x5 padding on either side of the background.
+
+![tutorial-11](https://github.com/KallDrexx/MeadowGum/assets/139393/546491be-6f41-49a0-ba5f-fe42e64e1c9a)
+
+The only thing left is to also make the `KeyCap` component itself the same size as its children.
+
+![tutorial-12](https://github.com/KallDrexx/MeadowGum/assets/139393/8e970e4f-1770-4a57-a365-199aaf3f4eb3)
+
+So now our KeyCap will automatically size itself based on what text is inside the label. However, we do not have an easy way to customize the text inside each key cap on a per instance basis. To do that we have to **expose** the label's `Text` property to the root of the component. This can be done by going to the `Label` instance we created, scrolling to the `Text` property, right clicking and selected `Expose Variable`. Once that's done it will show under the variables property of the component. Changing the `LabelText` variable will change the label's `Text` property.
+
+![tutorial-13](https://github.com/KallDrexx/MeadowGum/assets/139393/88e29d09-b066-4018-a50b-2b53542264a3)
+
 
 
 
